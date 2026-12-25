@@ -1,0 +1,31 @@
+bundle:
+  name: adventure_works_pipeline
+
+resources:
+  jobs:
+    full_chain:
+      name: adventure_works_full_chain
+      tasks:
+        - task_key: bronze_silver_gold
+          notebook_task:
+            notebook_path: ./Bronze-silver-gold-pipeline/Bronze_silver_gold_pipeline.ipynb
+        - task_key: semantic_layer
+          depends_on:
+            - task_key: bronze_silver_gold
+          notebook_task:
+            notebook_path: ./Job-and-semantic-layer/Job_and_semantic_layer.ipynb
+        - task_key: report_table
+          depends_on:
+            - task_key: bronze_silver_gold
+          notebook_task:
+            notebook_path: ./Power-BI-report/Power_BI_report.ipynb
+        - task_key: purchasing_star
+          depends_on:
+            - task_key: bronze_silver_gold
+          notebook_task:
+            notebook_path: ./Purchasing-star-homework/Purchasing_star_homework.ipynb
+
+targets:
+  dev:
+    mode: development
+    default: true
