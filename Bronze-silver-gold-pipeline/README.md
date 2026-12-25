@@ -2,19 +2,22 @@
 
 Roll number: 111123
 
-Run the notebooks in this order.
+One notebook loads six AdventureWorks CSV files, cleans them and builds the gold table sales_kpis_by_category_quarter.
 
-1. Raw to Bronze Full Load: loads six AdventureWorks CSV files with column names and types
-2. Bronze to Silver Full Load: trims text columns and checks that row counts match
-3. Silver to Gold KPIs: builds sales_kpis_by_category_quarter
+- Bronze: six tables with column names and types
+- Silver: trimmed text, row counts match bronze for all six tables
+- Gold: total_revenue, order_count and avg_order_value per category and quarter, 53 rows
 
-## Gold table
+## Revenue by category
 
-- Grain: one row per product category and quarter, 53 rows
-- KPIs: total_revenue, order_count, avg_order_value
-- Category comes from ProductLine, and missing values become Other
-- Quarter comes from ModifiedDate, because the loaded sales data has no order date
+| Category | Total revenue |
+|---|---:|
+| Road | 48,295,262 |
+| Mountain | 42,458,404 |
+| Touring | 16,010,837 |
+| Standard | 2,541,630 |
+| Other | 540,249 |
 
-## Result
+Total revenue is 109,846,381 in both silver and gold. The best quarter is Road in 2023-Q2 with 5,492,957.
 
-Road earns the most revenue with 48.3 million, followed by Mountain with 42.5 million. The best quarter is Road in 2023-Q2 with 5.5 million.
+Saved outputs come from a local Spark run on the same CSV files.
