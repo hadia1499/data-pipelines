@@ -2,14 +2,17 @@
 
 Roll number: 111123
 
-The notebook builds the gold table report_sales_by_month for Power BI and previews the report page in Python. Run it after the Bronze silver gold pipeline.
+The notebook builds the gold table report_sales_by_month and previews the report page in Python. The report itself is built in Power BI from an import of that table.
+
+<img src="report.png" alt="Power BI report page for 2024">
 
 ## Report page: AdventureWorks2022 Executive Overview
 
-- Cards: Total Sales, YoY Growth, Units Sold, Avg Selling Price
-- Line chart: sales trend by month
-- Bar chart: sales by category
-- Slicers: year and category
+- Cards: sales, growth, units and price for the selected year
+- Line chart: shows which months sell most
+- Bar chart: shows which category earns most
+- Slicers: filter the page by year and category
+- Design principle: Proximity, the four cards are grouped at the top
 
 ## Result for 2024
 
@@ -24,4 +27,4 @@ Road is the largest category with 16.7 million, followed by Mountain with 15.8 m
 
 There is no territory slicer, because the loaded sales data has no territory key.
 
-Saved outputs come from a local Spark run on the same CSV files.
+Saved notebook outputs come from a local Spark run on the same CSV files.
